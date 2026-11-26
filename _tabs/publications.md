@@ -40,6 +40,7 @@ order: 2
           <p class="pub-authors">
             {%- for author in pub.authors -%}
               {%- if forloop.index0 == pub.me -%}<u>{{ author }}</u>{%- else -%}{{ author }}{%- endif -%}
+              {%- if pub.equal contains forloop.index0 -%}*{%- endif -%}
               {%- unless forloop.last -%}, {% endunless -%}
             {%- endfor -%}
           </p>
@@ -48,6 +49,11 @@ order: 2
       </li>
       {% endfor %}
     </ul>
+
+    {% assign equal_pubs = site.data.publications | where_exp: "pub", "pub.equal" %}
+    {% if equal_pubs.size > 0 %}
+    <p class="pub-note">* Equal contribution</p>
+    {% endif %}
 
   </section>
 </div>

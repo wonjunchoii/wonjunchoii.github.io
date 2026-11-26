@@ -8,13 +8,17 @@
 #   conference - 학회 발표 (poster/oral)        venue 예: "MRS Fall 2026 · Oral"
 #   preprint   - arXiv 등 심사 중인 논문        venue 예: "arXiv preprint · Under review"
 #                (게재 확정 시 category를 journal로, venue를 저널명으로 변경)
+#
+# me    - authors 중 내 위치 (0부터 시작, 밑줄 표시)
+# equal - 공동 1저자 위치 목록 (선택, 이름 뒤에 * 표시)
 # ---------------------------------------------------------
 
 - title: "Defect-limited thermal transport in AlN using pretrained machine-learning interatomic potentials"
   authors: ["Minseok Moon", "Wonjun Choi", "Seungwu Han", "Youngho Kang"]
   me: 1
-  venue: "arXiv preprint · Under review"
-  category: "preprint"
+  equal: [0, 1]
+  venue: "Comput. Mater. Sci. 277, 115277 (2027)"
+  category: "journal"
   date: 2026-10-06
-  url: "https://arxiv.org/abs/2610.08013"
+  url: "https://doi.org/10.1016/j.commatsci.2026.115277"
   image: "/assets/img/publications/2026-aln-thermal-transport.webp"
