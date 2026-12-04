@@ -223,6 +223,52 @@
     transform: scale(1.1);
   }
 
+  // Typographic tile for items without an image (talks, posters)
+  .pub-tile {
+    --tile-accent: #7aa2f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0 1.75rem;
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tile-accent) 22%, transparent), transparent 60%),
+      var(--card-bg, #1e1e1e);
+    border: 1px solid color-mix(in srgb, var(--tile-accent) 25%, transparent);
+    transition: border-color 0.25s ease;
+  }
+
+  .pub-tile--oral { --tile-accent: #f4a261; }
+  .pub-tile--poster { --tile-accent: #7aa2f7; }
+
+  .pub-tile-type {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tile-accent);
+    border: 1px solid color-mix(in srgb, var(--tile-accent) 45%, transparent);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+
+  .pub-tile-event {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--heading-color);
+  }
+
+  .pub-tile-meta {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-muted-color);
+  }
+
+  .pub-card--static .pub-img::before { display: none; }
+  .pub-card:hover .pub-tile { border-color: color-mix(in srgb, var(--tile-accent) 60%, transparent); }
+
   // Card text
   .pub-title,
   .pub-authors,

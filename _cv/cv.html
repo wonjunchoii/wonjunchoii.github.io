@@ -1,0 +1,270 @@
+<!doctype html>
+<!--
+  CV source. Build the PDF with:  python _cv/build.py   (writes assets/cv.pdf)
+  Layout reproduces the original Word CV: US Letter, Garamond 10pt,
+  0.5in margins, black section labels with a hairline rule, dates right-aligned.
+  Folders starting with "_" are ignored by Jekyll, so this file is not published.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wonjun Choi - CV</title>
+<style>
+  /* US Letter. Page 1 keeps the original 22pt top margin; later pages get the same margins
+     and a page number. Entries never split across pages. */
+  @page {
+    size: 8.5in 11in;
+    margin: 22pt 36pt 36pt 36pt;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: Garamond, serif;
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: Garamond, "EB Garamond", "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 15pt;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page { }
+  .entry, li, .head { break-inside: avoid; }
+  .section { break-after: avoid; }
+  .block { break-inside: avoid; }     /* see keep_sections_whole() in build.py */
+
+  /* Header */
+  .name {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: bold;
+    line-height: 16pt;
+    padding-right: 7pt;            /* the original name sits slightly left of center */
+  }
+  .contact {
+    text-align: center;
+    font-size: 10.5pt;
+    line-height: 15pt;
+  }
+  .contact a { color: inherit; text-decoration: none; }
+  .interests {
+    text-align: center;
+    line-height: 15pt;
+    margin-bottom: 4pt;
+  }
+
+  /* Section label: black box + hairline to the right edge */
+  .section {
+    display: flex;
+    align-items: flex-end;
+    height: 15.2pt;
+    margin-right: -6.2pt;            /* the rule runs slightly past the text edge */
+    break-inside: avoid;
+    margin-bottom: 14pt;
+  }
+  .section .label {
+    flex: none;
+    min-width: 77.8pt;
+    height: 15.2pt;
+    padding: 0 6pt;
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+    line-height: 15.2pt;
+  }
+  .section .rule {
+    flex: 1;
+    border-bottom: 0.5pt solid #000;
+  }
+  .section-gap { height: 14pt; }
+
+  /* Entries */
+  .entry + .entry { margin-top: 15pt; }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6pt;
+  }
+  .head .what { flex: 1; }
+  .head .when { flex: none; white-space: nowrap; }
+  .sub { margin-top: -1pt; }
+
+  ul {
+    list-style: none;
+    margin-top: -1pt;
+    margin-right: 96pt;            /* bullets wrap before the date column, as in the original */
+  }
+  .sub + ul { margin-top: 0; }
+  ul.skills { margin-top: 1pt; }
+  li {
+    position: relative;
+    padding-left: 26pt;
+  }
+  li::before {
+    content: "\2022";
+    position: absolute;
+    left: 18pt;
+    font-family: Calibri, Arial, sans-serif;
+  }
+
+  .skills li .k { display: inline-block; width: 60pt; }
+  .pub .me { text-decoration: underline; text-underline-offset: 1.5pt; }
+  .note { margin-top: 2pt; padding-left: 26pt; font-size: 9pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="name">Wonjun Choi</div>
+  <div class="contact"><a href="mailto:wonjun.choi@snu.ac.kr">wonjun.choi@snu.ac.kr</a> | <a href="https://wonjunchoii.github.io">wonjunchoii.github.io</a> | <a href="https://github.com/wonjunchoii">github.com/wonjunchoii</a></div>
+  <div class="interests"><i>Research interests:</i> machine-learning interatomic potentials (MLIPs), atomistic simulation, phonon transport</div>
+
+  <!-- EDUCATION -->
+  <div class="section"><div class="label">EDUCATION</div><div class="rule"></div></div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Ph.D. in Materials Science and Engineering, Seoul National University, Republic of Korea</b></div>
+      <div class="when">03/2026 &ndash; Present</div>
+    </div>
+    <ul>
+      <li>Advised by Professor Seungwu Han</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Master of Engineering in Materials Science and Engineering, Imperial College London, United Kingdom</b></div>
+      <div class="when">09/2018 &ndash; 09/2022</div>
+    </div>
+    <ul>
+      <li>Awarded Upper Second Class Honours (GPA 3.7/4.0)</li>
+      <li>Combined bachelor's and master's degree (MEng)</li>
+      <li>Related Modules: Computing, Materials modelling, Entrepreneurship</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>International Baccalaureate Diploma Programme, North London Collegiate School Jeju, Republic of Korea</b></div>
+      <div class="when">09/2016 &ndash; 07/2018</div>
+    </div>
+    <ul>
+      <li>Overall Score: 42 / 45 (2018)</li>
+    </ul>
+  </div>
+
+  <div class="section-gap"></div>
+
+  <!-- PUBLICATIONS / PRESENTATIONS: filled by build.py from _data/publications.yml -->
+  <!-- @publications -->
+
+  <!-- EXPERIENCE -->
+  <div class="section"><div class="label">EXPERIENCE</div><div class="rule"></div></div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Assistant Research Engineer (full-time)</b>, E8IGHT Co., Ltd., Republic of Korea</div>
+      <div class="when">03/2023 &ndash; 03/2026</div>
+    </div>
+    <ul>
+      <li>Developed landslide prediction models with 92% accuracy and x6000 speedup.</li>
+      <li>Built AI-SPH solvers for disaster prevention in Cheongdungsan&rsquo;s digital twin.</li>
+      <li>Created models for manhole backflow prediction, improving flood risk management.</li>
+      <li>Accelerated flood simulations for smart cities, achieving x120 faster predictions.</li>
+      <li>Published research on subway crowd simulation for density management.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Assistant Research Engineer</b>, Lightvision Co., Ltd., Republic of Korea</div>
+      <div class="when">01/2023 &ndash; 03/2023</div>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Research Engineer (intern), SW R&amp;D Department,</b></div>
+      <div class="when">10/2020 &ndash; 10/2021</div>
+    </div>
+    <div class="sub">Korea Electronics Technology Institute, Republic of Korea</div>
+    <ul>
+      <li>Automated literature collection using Python, Selenium, and BeautifulSoup.</li>
+      <li>Implemented NLP techniques for classification using TF-IDF and fine-tuned BERT models.</li>
+    </ul>
+  </div>
+
+  <div class="section-gap"></div>
+
+  <!-- PROJECTS -->
+  <div class="section"><div class="label">PROJECTS</div><div class="rule"></div></div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Research Project: &ldquo;Machine learning properties of point defects&rdquo;,</b> Imperial College London</div>
+      <div class="when">09/2021 &ndash; 07/2022</div>
+    </div>
+    <ul>
+      <li>Awarded <i>first class</i>, supervised by Professor Aron Walsh and Professor Alex Ganose</li>
+      <li>Developed Random Forest and Gradient Boosting models to predict defect properties in metal oxides.</li>
+      <li>Generated datasets from DFT defect calculations and extracted features using Matminer and Pymatgen.</li>
+      <li>Achieved high predictive accuracy and optimized models by comparing feature selection methods.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Personal Project: Real-Time Fetal Monitor Tracking System</b></div>
+      <div class="when">01/2023 &ndash; 02/2023</div>
+    </div>
+    <ul>
+      <li>Built a YOLOv4-based system to track fetal monitors, processing live data at 30 fps with a mobile camera.</li>
+      <li>Streamlined data extraction using OpenCV and TensorFlow for real-time object detection.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Modelling Project: &ldquo;Heat-Mass Transfer Simulation: Exhaust Pipe Scenario&rdquo;,</b> Imperial College London</div>
+      <div class="when">01/2020 &ndash; 03/2020</div>
+    </div>
+    <ul>
+      <li>Awarded <i>first class</i>, supervised by Dr. Khalil Rhazaoui, Imperial College London</li>
+      <li>Modeled heat flow in a discretized catalytic converter using numerical solutions for heat transfer equations.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="head">
+      <div class="what"><b>Modelling Project: &ldquo;Simulation of 2D/3D Binary Substitutional Alloys&rdquo;,</b> Imperial College London</div>
+      <div class="when">11/2019 &ndash; 03/2020</div>
+    </div>
+    <ul>
+      <li>Awarded <i>first class</i>, supervised by Professor Andrew Horsfield, Imperial College London</li>
+      <li>Simulated binary alloys using Monte Carlo in Python, analyzing the effects of temperature, composition, and interaction energies.</li>
+    </ul>
+  </div>
+
+  <div class="section-gap"></div>
+
+  <!-- SKILLS -->
+  <div class="section"><div class="label">SKILLS</div><div class="rule"></div></div>
+
+  <ul class="skills">
+    <li><span class="k">Programming:</span>Python, C/C++, CUDA, MATLAB, Shell script/Linux, L<span style="font-size:8pt">A</span>TEX</li>
+    <li><span class="k">ML/DL:</span>PyTorch, PyTorch Geometric, JAX, scikit-learn, TensorFlow</li>
+    <li><span class="k">Materials:</span>VASP, Quantum ESPRESSO, ASE, Pymatgen, Matminer, SevenNet</li>
+    <li><span class="k">Languages:</span>English (<i>Fluent</i>), Korean (<i>Native</i>), Spanish (<i>Basic</i>)</li>
+  </ul>
+
+</div>
+</body>
+</html>

@@ -28,14 +28,23 @@ order: 2
     <ul class="pub-list">
       {% assign sorted_pubs = site.data.publications | sort: "date" | reverse %}
       {% for pub in sorted_pubs %}
-      <li class="pub-card active" data-filter-item data-category="{{ pub.category }}">
-        <a href="{{ pub.url }}" target="_blank" rel="noopener">
+      <li class="pub-card active{% unless pub.url %} pub-card--static{% endunless %}" data-filter-item data-category="{{ pub.category }}">
+        {% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}
+          {% if pub.image %}
           <figure class="pub-img">
             <div class="pub-icon-box">
               <i class="fas fa-eye"></i>
             </div>
             <img src="{{ pub.image }}" alt="{{ pub.title }}" loading="lazy">
           </figure>
+          {% else %}
+          <!-- No image (e.g. a talk or poster): typographic tile instead -->
+          <figure class="pub-img pub-tile pub-tile--{{ pub.type | default: 'talk' | downcase }}">
+            <span class="pub-tile-type">{{ pub.type | default: "Presentation" }}</span>
+            <span class="pub-tile-event">{{ pub.event_short | default: pub.venue }}</span>
+            <span class="pub-tile-meta">{{ pub.location }}<br>{{ pub.dates }}</span>
+          </figure>
+          {% endif %}
           <h3 class="pub-title"><b>{{ pub.title }}</b></h3>
           <p class="pub-authors">
             {%- for author in pub.authors -%}
@@ -45,7 +54,7 @@ order: 2
             {%- endfor -%}
           </p>
           <p class="pub-venue">{{ pub.venue }}</p>
-        </a>
+        {% if pub.url %}</a>{% else %}</div>{% endif %}
       </li>
       {% endfor %}
     </ul>

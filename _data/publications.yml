@@ -22,3 +22,66 @@
   date: 2026-10-06
   url: "https://doi.org/10.1016/j.commatsci.2026.115277"
   image: "/assets/img/publications/2026-aln-thermal-transport.webp"
+
+# --- Conference presentations ---------------------------------------------
+# event/location/dates/type are used for the CV; event_short and type for the card tile.
+
+- title: "Natural-language-based prediction of oxide TFT device performance"
+  authors: ["Hyunsung Cho", "Euitae Lee", "Wonjun Choi", "Seyong Im", "Seungwu Han"]
+  me: 2
+  category: "conference"
+  type: "Poster"
+  event: "The 9th International Conference on Electronic Materials and Nanotechnology for Green Environment (ENGE 2026)"
+  event_short: "ENGE 2026"
+  location: "Jeju, Korea"
+  dates: "Nov. 15-18, 2026"
+  venue: "ENGE 2026 · Jeju, Korea · Poster"
+  date: 2026-11-15
+
+- title: "From literature to collaboration with agentic AI for materials research"
+  authors: ["Jisu Kim", "Hyunsung Cho", "Haekwan Jeon", "Euitae Lee", "Wonjun Choi", "Seyong Im", "Minseok Moon", "Jaehoon Kim", "Seungwu Han"]
+  me: 4
+  category: "conference"
+  type: "Oral"
+  event: "The 9th International Conference on Electronic Materials and Nanotechnology for Green Environment (ENGE 2026)"
+  event_short: "ENGE 2026"
+  location: "Jeju, Korea"
+  dates: "Nov. 15-18, 2026"
+  venue: "ENGE 2026 · Jeju, Korea · Oral"
+  date: 2026-11-15
+
+- title: "Thermal conductivity of AlN with oxygen defects by introducing a quantum correction into MLIP-MD"
+  authors: ["Minseok Moon", "Wonjun Choi", "Youngho Kang", "Seungwu Han"]
+  me: 1
+  category: "conference"
+  type: "Poster"
+  event: "CECAM Flagship Workshop on Machine Learning Interatomic Potentials"
+  event_short: "CECAM MLIP 2026"
+  location: "Taipei, Taiwan"
+  dates: "Sep. 30 - Oct. 2, 2026"
+  venue: "CECAM MLIP Workshop · Taipei, Taiwan · Poster"
+  date: 2026-09-30
+
+- title: "Contextra: A sample-centric agentic framework for multimodal materials literature reconstruction"
+  authors: ["Haekwan Jeon", "Hyunsung Cho", "Euitae Lee", "Wonjun Choi", "Seyong Im", "Jisu Kim", "Seungwu Han"]
+  me: 3
+  category: "conference"
+  type: "Oral"
+  event: "The 9th Asian Materials Data Symposium (AMDS 2026)"
+  event_short: "AMDS 2026"
+  location: "Seoul, Korea"
+  dates: "Sep. 30 - Oct. 2, 2026"
+  venue: "AMDS 2026 · Seoul, Korea · Oral"
+  date: 2026-09-30
+
+- title: "Domain-agnostic literature extraction for material science and the limits of literature-only data"
+  authors: ["Hyunsung Cho", "Jisu Kim", "Euitae Lee", "Wonjun Choi", "Seyong Im", "Seungwu Han"]
+  me: 3
+  category: "conference"
+  type: "Poster"
+  event: "AI for Science Conference 2026 (AI4Sci Korea 2026)"
+  event_short: "AI4Sci Korea 2026"
+  location: "Seoul, Korea"
+  dates: "Sep. 27 - Oct. 1, 2026"
+  venue: "AI4Sci Korea 2026 · Seoul, Korea · Poster"
+  date: 2026-09-27

@@ -11,7 +11,7 @@ order: 3
     <div class="cv-title-section">
       <h1 class="cv-name">{{ site.social.name | default: site.title }}</h1>
       <p class="cv-role">Ph.D. Student in Materials Science & Engineering</p>
-      <p class="cv-focus">AI4Materials · Computational Discovery</p>
+      <p class="cv-focus">Machine-Learning Interatomic Potentials · Atomistic Simulation · Phonon Transport</p>
     </div>
     <a href="/assets/cv.pdf" target="_blank" class="cv-download-btn">
       <i class="fas fa-download"></i>
@@ -41,6 +41,40 @@ order: 3
       </li>
     </ul>
   </section>
+
+  {%- assign pubs_sorted = site.data.publications | sort: "date" | reverse -%}
+  {%- assign cv_groups = "Publications:journal preprint:fas fa-book|Presentations:conference:fas fa-chalkboard-teacher" | split: "|" -%}
+  {%- for group in cv_groups -%}
+  {%- assign g = group | split: ":" -%}
+  {%- assign cats = g[1] | split: " " -%}
+  {%- assign items = "" | split: "" -%}
+  {%- for pub in pubs_sorted -%}{%- if cats contains pub.category -%}{%- assign items = items | push: pub -%}{%- endif -%}{%- endfor -%}
+  {%- if items.size > 0 %}
+
+  <section class="cv-section">
+    <h2 class="cv-section-title"><i class="{{ g[2] }}"></i> {{ g[0] }}</h2>
+    <ul class="timeline-list">
+      {%- for pub in items %}
+      <li class="timeline-item">
+        <div class="timeline-item-title">{% if pub.url %}<a class="cv-pub-link" href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+        <p class="timeline-degree cv-pub-authors">
+          {%- for author in pub.authors -%}
+            {%- if forloop.index0 == pub.me -%}<u>{{ author }}</u>{%- else -%}{{ author }}{%- endif -%}
+            {%- if pub.equal contains forloop.index0 -%}*{%- endif -%}
+            {%- unless forloop.last -%}, {% endunless -%}
+          {%- endfor -%}
+        </p>
+        <span class="timeline-meta">{% if pub.event %}{{ pub.event }} · {{ pub.location }} · {{ pub.dates }} · {{ pub.type }}{% else %}{{ pub.venue }}{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- assign has_equal = items | where_exp: "pub", "pub.equal" -%}
+    {%- if has_equal.size > 0 %}
+    <p class="cv-pub-note">* Equal contribution</p>
+    {%- endif %}
+  </section>
+  {%- endif -%}
+  {%- endfor %}
 
   <section class="cv-section">
     <h2 class="cv-section-title"><i class="fas fa-briefcase"></i> Work Experience</h2>
@@ -288,6 +322,25 @@ order: 3
   font-weight: 500;
   color: var(--link-color);
   margin: 0 0 0.35rem;
+}
+
+.cv-pub-link {
+  color: inherit !important;
+  border-bottom: none !important;
+}
+
+.cv-pub-link:hover {
+  color: var(--link-color) !important;
+}
+
+.cv-pub-authors u {
+  text-underline-offset: 2px;
+}
+
+.cv-pub-note {
+  font-size: 0.8rem;
+  color: var(--text-muted-color);
+  margin: 0.25rem 0 0;
 }
 
 .cv-focus {
